@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Sistema nome="ControlePresenca">
+  <!-- Classe Pessoa -->
+  <Classe nome="Pessoa">
+    <Atributos>
+      <Atributo nome="cpf" tipo="String" visibilidade="privado">
+        <Responsabilidade>Armazenar o cpf</Responsabilidade>
+      </Atributo>
+      <Atributo nome="nome" tipo="String" visibilidade="publico">
+        <Responsabilidade>Armazenar o nome completo</Responsabilidade>
+      </Atributo>
+      <Atributo nome="email" tipo="String" visibilidade="privado">
+        <Responsabilidade>Armazenar o email</Responsabilidade>
+      </Atributo>
+    </Atributos>
+    <Metodos>
+      <Metodo nome="exibirDados" retorno="void" visibilidade="publica">
+        <Parametros/>
+        <Responsabilidade>Exibir os dados (cpf, nome, email) da pessoa</Responsabilidade>
+      </Metodo>
+      <Metodo nome="atualizarEmail" retorno="void" visibilidade="publica">
+        <Parametros>
+          <Parametro nome="novoEmail" tipo="String"/>
+        </Parametros>
+        <Responsabilidade>Atualizar o email</Responsabilidade>
+      </Metodo>
+      <Metodo nome="setCpf" retorno="void" visibilidade="publica">
+        <Parametros>
+          <Parametro nome="cpf" tipo="String"/>
+        </Parametros>
+        <Responsabilidade>Alterar o cpf da Pessoa</Responsabilidade>
+      </Metodo>
+      <Metodo nome="getCpf" retorno="String" visibilidade="publica">
+        <Parametros/>
+        <Responsabilidade>Obter o cpf da Pessoa</Responsabilidade>
+      </Metodo>
+      <Metodo nome="setEmail" retorno="void" visibilidade="publica">
+        <Parametros>
+          <Parametro nome="email" tipo="String"/>
+        </Parametros>
+        <Responsabilidade>Alterar o email da Pessoa</Responsabilidade>
+      </Metodo>
+      <Metodo nome="getEmail" retorno="String" visibilidade="publica">
+        <Parametros/>
+        <Responsabilidade>Obter o email da Pessoa</Responsabilidade>
+      </Metodo>
+    </Metodos>
+  </Classe>
+
+  <!-- Classe Aluno (herda Pessoa) -->
+  <Classe nome="Aluno" heranca="Pessoa">
+    <Atributos>
+      <Atributo nome="endereco" tipo="String" visibilidade="publico">
+        <Responsabilidade>Armazenar o endereço do aluno</Responsabilidade>
+      </Atributo>
+      <Atributo nome="instituicaoEnsino" tipo="String" visibilidade="publico">
+        <Responsabilidade>Armazenar a Instituição de Ensino do aluno</Responsabilidade>
+      </Atributo>
+    </Atributos>
+    <Metodos>
+      <Metodo nome="atualizarEndereco" retorno="void" visibilidade="publica">
+        <Parametros>
+          <Parametro nome="novoEndereco" tipo="String"/>
+        </Parametros>
+        <Responsabilidade>Atualizar o endereço do aluno</Responsabilidade>
+      </Metodo>
+      <Metodo nome="atualizarInstituicao" retorno="void" visibilidade="publica">
+        <Parametros>
+          <Parametro nome="novaInstituicao" tipo="String"/>
+        </Parametros>
+        <Responsabilidade>Atualizar a Instituição do aluno</Responsabilidade>
+      </Metodo>
+      <Metodo nome="confirmarPresenca" retorno="void" visibilidade="publica">
+        <Parametros/>
+        <Responsabilidade>Confirmar a presença do aluno</Responsabilidade>
+      </Metodo>
+    </Metodos>
+  </Classe>
+
+  <!-- Classe ListaPresenca -->
+  <Classe nome="ListaPresenca">
+    <Atributos>
+      <Atributo nome="nomeDoAluno" tipo="String" visibilidade="publico">
+        <Responsabilidade>Armazenar o nome do aluno na lista</Responsabilidade>
+      </Atributo>
+      <Atributo nome="presenca" tipo="Boolean" visibilidade="publico">
+        <Responsabilidade>Armazenar se o aluno estará presente</Responsabilidade>
+      </Atributo>
+    </Atributos>
+    <Metodos>
+      <Metodo nome="registrarPresenca" retorno="void" visibilidade="publica">
+        <Parametros>
+          <Parametro nome="nomeAluno" tipo="String"/>
+        </Parametros>
+        <Responsabilidade>Registrar a presença do Aluno</Responsabilidade>
+      </Metodo>
+      <Metodo nome="gerarRelatorio" retorno="void" visibilidade="publica">
+        <Parametros/>
+        <Responsabilidade>Gerar o relatório da lista de presença</Responsabilidade>
+      </Metodo>
+    </Metodos>
+  </Classe>
+
+  <!-- Classe Usuario -->
+  <Classe nome="Usuario">
+    <Atributos>
+      <Atributo nome="login" tipo="String" visibilidade="privado">
+        <Responsabilidade>Armazenar o login do usuário</Responsabilidade>
+      </Atributo>
+      <Atributo nome="senha" tipo="String" visibilidade="privado">
+        <Responsabilidade>Armazenar a senha do usuário</Responsabilidade>
+      </Atributo>
+    </Atributos>
+    <Metodos>
+      <Metodo nome="autenticar" retorno="boolean" visibilidade="publica">
+        <Parametros>
+          <Parametro nome="login" tipo="String"/>
+          <Parametro nome="senha" tipo="String"/>
+        </Parametros>
+        <Responsabilidade>Autenticar o login e senha do usuário</Responsabilidade>
+      </Metodo>
+      <Metodo nome="alterarSenha" retorno="void" visibilidade="publica">
+        <Parametros>
+          <Parametro nome="novaSenha" tipo="String"/>
+        </Parametros>
+        <Responsabilidade>Alterar a senha do usuário</Responsabilidade>
+      </Metodo>
+      <Metodo nome="setLogin" retorno="void" visibilidade="publica">
+        <Parametros>
+          <Parametro nome="login" tipo="String"/>
+        </Parametros>
+        <Responsabilidade>Alterar o login do usuário</Responsabilidade>
+      </Metodo>
+      <Metodo nome="getLogin" retorno="String" visibilidade="publica">
+        <Parametros/>
+        <Responsabilidade>Obter o login do usuário</Responsabilidade>
+      </Metodo>
+      <Metodo nome="setSenha" retorno="void" visibilidade="publica">
+        <Parametros>
+          <Parametro nome="senha" tipo="String"/>
+        </Parametros>
+        <Responsabilidade>Alterar a senha do usuário</Responsabilidade>
+      </Metodo>
+      <Metodo nome="getSenha" retorno="String" visibilidade="publica">
+        <Parametros/>
+        <Responsabilidade>Obter a senha do usuário</Responsabilidade>
+      </Metodo>
+    </Metodos>
+  </Classe>
+
+  <!-- Classe Funcionario -->
+  <Classe nome="Funcionario">
+    <Atributos>
+      <Atributo nome="cargo" tipo="String" visibilidade="publico">
+        <Responsabilidade>Armazenar o cargo do funcionario</Responsabilidade>
+      </Atributo>
+    </Atributos>
+    <Metodos>
+      <Metodo nome="registrarAluno" retorno="void" visibilidade="publica">
+        <Parametros>
+          <Parametro nome="nomeAluno" tipo="String"/>
+        </Parametros>
+        <Responsabilidade>Registrar o Aluno no sistema</Responsabilidade>
+      </Metodo>
+      <Metodo nome="gerenciarRota" retorno="void" visibilidade="publica">
+        <Parametros>
+          <Parametro nome="rota" tipo="String"/>
+        </Parametros>
+        <Responsabilidade>Gerenciar a rota</Responsabilidade>
+      </Metodo>
+    </Metodos>
+  </Classe>
+
+  <!-- Classe Motorista -->
+  <Classe nome="Motorista">
+    <Atributos>
+      <Atributo nome="cnh" tipo="String" visibilidade="publico">
+        <Responsabilidade>Armazenar a cnh do motorista</Responsabilidade>
+      </Atributo>
+      <Atributo nome="rota" tipo="String" visibilidade="publico">
+        <Responsabilidade>Armazenar a rota</Responsabilidade>
+      </Atributo>
+    </Atributos>
+    <Metodos>
+      <Metodo nome="iniciarRota" retorno="void" visibilidade="publica">
+        <Parametros/>
+        <Responsabilidade>Iniciar a rota até a instituição de ensino</Responsabilidade>
+      </Metodo>
+      <Metodo nome="finalizarRota" retorno="void" visibilidade="publica">
+        <Parametros/>
+        <Responsabilidade>Finalizar a rota</Responsabilidade>
+      </Metodo>
+      <Metodo nome="confirmarEmbarque" retorno="void" visibilidade="publica">
+        <Parametros>
+          <Parametro nome="nomeAluno" tipo="String"/>
+        </Parametros>
+        <Responsabilidade>Confirmar o embarque do aluno</Responsabilidade>
+      </Metodo>
+    </Metodos>
+  </Classe>
+
+  <!-- Classe Perfil -->
+  <Classe nome="Perfil">
+    <Atributos>
+      <Atributo nome="tipoPerfil" tipo="String" visibilidade="publico">
+        <Responsabilidade>Armazenar o tipo do perfil</Responsabilidade>
+      </Atributo>
+      <Atributo nome="permissoes" tipo="List&lt;String&gt;" visibilidade="publico">
+        <Responsabilidade>Armazenar as permissões dos perfis</Responsabilidade>
+      </Atributo>
+    </Atributos>
+    <Metodos>
+      <Metodo nome="atribuirPermissao" retorno="void" visibilidade="publica">
+        <Parametros>
+          <Parametro nome="acao" tipo="String"/>
+        </Parametros>
+        <Responsabilidade>Atribuir permissões no sistema para o perfil</Responsabilidade>
+      </Metodo>
+      <Metodo nome="listarPermissoes" retorno="void" visibilidade="publica">
+        <Parametros/>
+        <Responsabilidade>Listar as permissões do perfil</Responsabilidade>
+      </Metodo>
+    </Metodos>
+  </Classe>
+</Sistema>
